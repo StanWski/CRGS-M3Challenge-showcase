@@ -5,7 +5,7 @@
 function Q1_Visualization_Pipeline()
     % 1) Resolve project paths and load cost data.
     project_root = fileparts(mfilename('fullpath'));
-    q1_dir = fullfile(project_root, 'Q1');
+    q1_dir = project_root;
     cost_file = fullfile(q1_dir, 'data', 'essential_costs.csv');
 
     if ~isfile(cost_file)

@@ -18,22 +18,23 @@ def main() -> None:
     from pygments.formatters import HtmlFormatter
     from pygments.lexers import get_lexer_by_name
 
-    root = Path(__file__).resolve().parent
+    script_dir = Path(__file__).resolve().parent
+    repo_root = script_dir.parent
     files_to_include = [
-        'Q3/gap_dynamics.m',
-        'Q3/calculate_RBM.m',
-        'Q3/MAIN_Q3.m',
-        'Q3/sensitivity_analysis_Q3.m',
+        'Q2/Gambler.m',
+        'Q2/AgeRisk.m',
+        'Q2/MAIN_Q2.m',
+        'Q2/sensitivity_analysis_Q2.m',
     ]
 
     formatter = HtmlFormatter(style='vs', noclasses=True, wrapcode=True)
     lexer = get_lexer_by_name('matlab')
 
     html_content = ["<html><body style='font-family: Consolas, monospace;'>"]
-    html_content.append("<h1 style='font-family: sans-serif;'>Q3 Project Codebase</h1>")
+    html_content.append("<h1 style='font-family: sans-serif;'>Q2 Project Codebase</h1>")
 
     for relative_path in files_to_include:
-        file_path = root / relative_path
+        file_path = repo_root / relative_path
         if file_path.is_file():
             print(f'Adding {relative_path}...')
             code = file_path.read_text(encoding='utf-8')
@@ -47,7 +48,7 @@ def main() -> None:
 
     html_content.append('</body></html>')
 
-    output_path = root / 'Q3_Combined_Code.html'
+    output_path = script_dir / 'Q2_Combined_Code.html'
     output_path.write_text(''.join(html_content), encoding='utf-8')
     print(f'Created: {output_path}')
 
